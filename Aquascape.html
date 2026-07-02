@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UFT-8">
+        <meta name="viewport" content="width=device-width, initial scale=1.0">
+        <title>Fishes care with Akshith</title>
+
+        <style>
+            *{
+                margin:0;
+                padding:0;
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1>
+                Fishes care guide
+            </h1>
+            
+        <h1>Welcome Pet lovers</h1>
+        <p>You are in the right page if you want to get info about how to care about your fish and make your fish happy</p>
+        </header>
+
+        <div class="container">
+            <input type="text" id="fishName" placeholder="Example: Betta">
+            <button onclick="searchFish()">Search</button>
+            <div id="result"></div>
+
+        </div>
+
+        <footer>Every Fish will have its own needs</footer>
+
+        <script>
+
+        const fishes = {
+            oscar:{
+                name:"oscar",
+                lifespan:"15-20 years",
+                intelligence:"medium to high",
+                tanksize:"200 liters",
+                description:"If you want to buy an oscar ,remember that it is an very social and active fish and needs a lage tank to survive"
+            }
+        }; 
+        function searchFish(){
+            let
+            input=document.getElementById("fishName").value.toLowerCase().trim();
+            let result=document.getElementById("result");
+            if(fishes[input]){
+                let fish = fishes[input];
+                result.style.display="block";
+                result.innerHTML='
+                <h2>${fish.name}</h2>
+                <p><b>Name:</b> ${fish.name}</p>
+                <p><b>Lifespan:</b> ${fish.lifespan}</p>
+                <p><b>Intelligence:</b> ${fish.intelligence}</p>
+                <p><b>Tank size of fish:</b> ${fish.tanksize}</p>
+                <p><b>A small recomendation:</b> ${fish.description}</p>
+                ';
+            }
+            else{
+                result.style.display="block";
+                result.innerHTML="Fish not found";
+            }
+        }
+        </script>
+    </body>
+
+</html>

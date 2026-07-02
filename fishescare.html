@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UFT-8">
+        <meta name="viewport" content="width=device-width, initial scale=1.0">
+        <title>Fish care with Akshith</title>
+
+        <style>
+            *{
+                margin:0;
+                padding:0;
+                
+            }
+            body{
+                background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)) ,url("back.png");
+                background-position: center;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+            }
+            h1{
+                color: bisque;
+                text-align: center;
+                padding: 20px;
+                font-size: 50px;
+                font-weight: bolder;
+            }
+            h2{
+                color: antiquewhite;
+            }
+            p{
+                text-align: center;
+                color-scheme: calc();
+                font-size: 30px;
+                font-style: italic;
+                color: azure;
+            }
+            input{
+                width: 50%;
+                font-size: 15px;
+                border-radius: 4px;
+                border-color: darkgoldenrod;
+                color: darkslategrey;
+                font-weight: bold;
+            }
+            footer{
+                color: chocolate;
+                text-align: center;
+                font-size: 30px;
+            }
+            .image{
+                text-align: center;
+                
+            }
+            img{
+                display: block;
+                margin: auto;
+            }
+            #result{
+                 color: darkgray;
+                text-align: center;
+                font-size: 10px;
+                font-family: Arial;
+            }
+            .name{
+                color: darkgray;
+                font-size: 10px;
+                font-family: Arial;
+                
+            }
+            .lifespan{
+                 color: darkgray;
+                font-size: 10px;   
+                font-family: Arial;
+                font-weight: 100;
+            }
+            .ph{
+                 color: darkgray;
+                font-size: 10px;
+                font-family: Arial;
+                font-weight: 100;
+            }
+            .intelligence{
+                 color: darkgray;
+                font-size: 10px;
+                font-family: Arial;
+                font-weight: 100;
+            }
+            .tanksize{
+                 color: darkgray;
+                font-size: 10px;
+                font-family: Arial;
+                font-weight: 100;
+            }
+            .description{
+                 color: darkgray;
+                font-size: 10px;
+                font-family: Arial;
+                font-weight: 100;
+            }
+            html{
+                scroll-behavior: smooth;
+            }
+            section{
+                min-height: 100vh;
+                padding: 10px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <section id="home">
+
+        <header>
+            <h1>            
+                Fishes care guide
+            </h1>
+            <h2>Welcome Pet Lovers</h2>
+           <div class="image">
+            <img src="care.jfif" width="200">
+            </div>
+
+        <p>You are in the right page if you want to get info about how to care about your fish and make your fish happy</p>
+        <p>Enter the fish name which you want to take care of</p>
+        </header>
+
+        <div class="container">
+            <input type="text" id="fishName" placeholder="Example: Betta">
+            <button onclick="searchFish()">Search</button>
+            </div>
+            </section>
+            <section id="details">
+            <div id="result"></div>
+            </section>
+
+        
+        <footer>Remember,Every Fish will have its own needs</footer>
+
+        <script>
+
+        const fishes = {
+            oscar:{
+                name:"Oscar",
+                lifespan:"15-20 years",
+                ph:"6.0 to 7.5",
+                image:"Oscar.jfif",
+                intelligence:"medium to high",
+                tanksize:"200-280 liters. the tank size is for one oscar if you add a fish add 50 liters of water",
+                description:"If you want to buy an oscar ,remember that it is an very social and active fish and needs a lage tank to survive"
+            },
+            koi:{
+                name:"Koi fish",
+                lifespan:"25-35 years",
+                ph:"7.0 - 8.0",
+                image:"koi.jpg",
+                intelligence:"medium to high",
+                tanksize:"1000 liters. the tank size is for one koi fish if you add a fish add 50 liters of water",
+                description:"If you want to buy koi fish ,remember that it is an very social and active fish and needs a lage tank to survive and they are generally placed in large ponds for virant looks"
+            },
+            shrimps:{
+                name:"Shrimps",
+                lifespan:"1-2 years",
+                ph:"6.5 to 8.0",
+                image:"shrimp.jfif",
+                intelligence:"medium to high",
+                tanksize:"10-20 liters. the tank size is for one shrimp if you add a fish add 1 liters of water",
+                description:"Shrims generally live in large groups, and can be found in wide range of colors,and they will survive and breed well inplanted tanks"
+            },
+            guppy:{
+                name:"Guppy",
+                lifespan:"2-3 years",
+                ph:"7.0 to 8.5",
+                image:"guppy.jfif",
+                intelligence:"low",
+                tanksize:"40 liters. the tank size is for only 3 to 4 fishes if you add a fish add 2 liters of water",
+                description:"If you want to buy guppies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            },
+            guppies:{
+                name:"Guppies",
+                lifespan:"2-3 years",
+                ph:"7.0 to 8.5",
+                image:"guppy.jfif",
+                intelligence:"low",
+                tanksize:"low liters. the tank size is for only 3 to 4 fishes if you add a fish add 2 liters of water",
+                description:"If you want to buy guppies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            },
+            molly:{
+                name:"Molly",
+                lifespan:"3-5 years",
+                ph:"7.5 to 8.5",
+                image:"molly.webp",
+                intelligence:"low",
+                tanksize:"75 liters. the tank size is for only 3 to 4 fishes if you add a fish add 5 liters of water",
+                description:"If you want to buy mollies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            },
+            mollies:{
+                name:"Mollies",
+                lifespan:"3 - 5 years",
+                ph:"7.5 to 8.5",
+                image:"molly.webp",
+                intelligence:"medium to high",
+                tanksize:"75 liters. the tank size is for 3 to 4 if you add a fish add 5 liters of water",
+                description:"If you want to buy mollies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            },
+            angel:{
+                name:"Angel",
+                lifespan:"10-15 years",
+                ph:"6.5 to 7.5",
+                image:"angel.jfif",
+                intelligence:"medium to high",
+                tanksize:"120-150 liters. the tank size is for one pair if you add a fish add 20 liters of water",
+                description:"If you want to buy an angel fish ,remember that it is an very social and slow moving fish and may face a little problem of pecking"
+            },
+            gaintgaurami:{
+                name:"Gaint gaurami",
+                lifespan:"20-30 years",
+                ph:"6.5 to 8.0",
+                image:"gaurami.jfif",
+                intelligence:"medium to high",
+                tanksize:"200-280 liters. the tank size is for one oscar if you add a fish add 50 liters of water",
+                description:"If you want to buy an gaintgaurami ,remember that it is an very social and active fish and needs a lage tank to survive"
+            },
+            discus:{
+                name:"Discus",
+                lifespan:"15-20 years",
+                ph:"6.0 to 7.5",
+                image:"discus.jpg",
+                intelligence:"medium to high",
+                tanksize:"600-800 liters. the tank size is for one fish if you add a fish add 100 liters of water",
+                description:"If you want to buy an discus ,remember that it is an very social and slow moving fish and needs a lage tank to survive and they live in groups"
+            },
+            catfish:{
+                name:"Catfish",
+                lifespan:"most catfishes have lifespan of 7-15 years",
+                ph:"6.0 to 7.8",
+                image:"catfish.jpg",
+                intelligence:"medium to high",
+                tanksize:"300-1200 liters. the tank size is for one catfish if you add a fish add 50 liters of water",
+                description:"there are so many types of catfishes but they are hard living fishes and grow to massive sizes"
+            },
+            
+            betta:{
+                name:"Betta",
+                lifespan:"2-4 years",
+                ph:"6.5 to 7.5",
+                image:"betta.avif",
+                intelligence:"medium to high",
+                tanksize:"30-50 liters",
+                description:"If you want to buy an betta, there is a disbelief about bettas that they need small tanks to survive but it is never true,Bettas are territorial fishes they should be kept in a seperate tanks"
+
+            },
+            goldfish:{
+                name:"Gold Fish",
+                lifespan:"10-15 years",
+                ph:"7.0 - 8.4",
+                image:"goldfish.jfif",
+                intelligence:"medium",
+                tanksize:"140-180 liters.this is for a pair of gold fish if you want to add more remember add 20 liters for a fish as a ratio",
+                description:"Gold fishes are very commonly seen aquarium fishes, they will be best fishes"
+            },
+            tetras:{
+                name:"Tetras",
+                lifespan:"3-5 years",
+                ph:"6.8 to 7.8",
+                 image:"tetra.jfif",
+                intelligence:"medium",
+                tanksize:"45-60 liters",
+                description:"Tetras are good active fishes they generally live in groups they should be kept in 5 to 10 pairs and plants should be added to avoid pecking"
+
+            },
+            arowana:{
+                name:"Arowana",
+                lifespan:"15-20 years",
+                ph:"6.0 to 7.5",
+                 image:"arowana.jfif",
+                intelligence:"high",
+                tanksize:"800-1000 liters.the size is just for 1 adult fish,a smaller one cam=n be kept in 500 liters tank till it grows.",
+                description:"Arowanas are very friendly fish they can recognise their owners and react to their commands, in some places it is belived that they will bring good luck"
+
+            },
+            flowerhorn:{
+                name:"FloweHorn",
+                lifespan:"10-12 years",
+                ph:"7.4 to 8.0",
+                 image:"flowerhorn.jfif",
+                intelligence:"very high",
+                tanksize:"200-250 liters",
+                description:"Flowerhorns are very aggresive fishes but will be very friendly with their owners. a male flowerhorn should be always kept alone"
+            },
+            snakehead:{
+                name:"Snakehead",
+                lifespan:"8-15 years",
+                ph:"6.0 to 7.5",
+                 image:"snakehead.jfif",
+                intelligence:"medium to high",
+                tanksize:"250-500 liters.this is for a single medium sized fish the tank size should be increased when the fish grows and the size should be decided according to the breed dwarf or large type",
+                description:"Snake heads will be a great pets if kept in correct conditions there are various types of snakeheads they are differentiated by colours and lenghts"
+
+            }
+        }; 
+        function searchFish(){
+            let
+            input=document.getElementById("fishName").value.toLowerCase().replace(/\s+/g,"");
+            let result=document.getElementById("result");
+            if(fishes[input]){
+                let fish = fishes[input];
+                result.style.display="block";
+                result.innerHTML = `
+                <h2>${fish.name}</h2>
+                <img src="${fish.image}"width="300">
+                <p><b>Name:</b> ${fish.name}</p>
+                <p><b>Lifespan:</b> ${fish.lifespan}</p>
+                 <p><b>PH level:</b> ${fish.ph}</p>
+                <p><b>Intelligence:</b> ${fish.intelligence}</p>
+                <p><b>Tank size of fish:</b> ${fish.tanksize}</p>
+                <p><b>A small recomendation:</b> ${fish.description}</p>
+                `;
+                document.getElementById("details").scrollIntoView({
+                    behavior:"smooth"
+                });
+            }
+            else{
+                result.style.display="block";
+                result.innerHTML="Fish not found";
+            }
+        }
+        </script>
+        
+    </body>
+
+</html>
