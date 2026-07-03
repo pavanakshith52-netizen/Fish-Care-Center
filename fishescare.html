@@ -1,310 +1,499 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UFT-8">
-        <meta name="viewport" content="width=device-width, initial scale=1.0">
-        <title>Fish care with Akshith</title>
 
-        <style>
-            *{
-                margin:0;
-                padding:0;
-                
-            }
-            body{
-                background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)) ,url("back.png");
-                background-position: center;
-                background-size: cover;
-                background-repeat: no-repeat;
-                background-attachment: fixed;
-            }
-            h1{
-                color: bisque;
-                text-align: center;
-                padding: 20px;
-                font-size: 50px;
-                font-weight: bolder;
-            }
-            h2{
-                color: antiquewhite;
-            }
-            p{
-                text-align: center;
-                color-scheme: calc();
-                font-size: 30px;
-                font-style: italic;
-                color: azure;
-            }
-            input{
-                width: 50%;
-                font-size: 15px;
-                border-radius: 4px;
-                border-color: darkgoldenrod;
-                color: darkslategrey;
-                font-weight: bold;
-            }
-            footer{
-                color: chocolate;
-                text-align: center;
-                font-size: 30px;
-            }
-            .image{
-                text-align: center;
-                
-            }
-            img{
-                display: block;
-                margin: auto;
-            }
-            #result{
-                 color: darkgray;
-                text-align: center;
-                font-size: 10px;
-                font-family: Arial;
-            }
-            .name{
-                color: darkgray;
-                font-size: 10px;
-                font-family: Arial;
-                
-            }
-            .lifespan{
-                 color: darkgray;
-                font-size: 10px;   
-                font-family: Arial;
-                font-weight: 100;
-            }
-            .ph{
-                 color: darkgray;
-                font-size: 10px;
-                font-family: Arial;
-                font-weight: 100;
-            }
-            .intelligence{
-                 color: darkgray;
-                font-size: 10px;
-                font-family: Arial;
-                font-weight: 100;
-            }
-            .tanksize{
-                 color: darkgray;
-                font-size: 10px;
-                font-family: Arial;
-                font-weight: 100;
-            }
-            .description{
-                 color: darkgray;
-                font-size: 10px;
-                font-family: Arial;
-                font-weight: 100;
-            }
-            html{
-                scroll-behavior: smooth;
-            }
-            section{
-                min-height: 100vh;
-                padding: 10px;
-            }
-        </style>
-    </head>
+<head>
+    <meta charset="UFT-8">
+    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <title>Fish care with Akshith</title>
 
-    <body>
-        <section id="home">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("back.png");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        h1 {
+            color: bisque;
+            text-align: center;
+            padding: 20px;
+            font-size: 50px;
+            font-weight: bolder;
+        }
+
+        h2 {
+            color: antiquewhite;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color-scheme: calc();
+            font-size: 30px;
+            font-style: italic;
+            color: azure;
+        }
+
+        input {
+            width: 50%;
+            font-size: 15px;
+            border-radius: 4px;
+            border-color: darkgoldenrod;
+            color: darkslategrey;
+            font-weight: bold;
+        }
+
+        footer {
+            color: chocolate;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .image {
+            text-align: center;
+
+        }
+
+        img {
+            display: block;
+            margin: auto;
+        }
+
+        #result {
+            color: darkgray;
+            text-align: center;
+            font-size: 10px;
+            font-family: Arial;
+        }
+
+        .name {
+            color: darkgray;
+            font-size: 10px;
+            font-family: Arial;
+
+        }
+
+        .lifespan {
+            color: darkgray;
+            font-size: 10px;
+            font-family: Arial;
+            font-weight: 100;
+        }
+
+        .ph {
+            color: darkgray;
+            font-size: 10px;
+            font-family: Arial;
+            font-weight: 100;
+        }
+
+        .intelligence {
+            color: darkgray;
+            font-size: 10px;
+            font-family: Arial;
+            font-weight: 100;
+        }
+
+        .tanksize {
+            color: darkgray;
+            font-size: 10px;
+            font-family: Arial;
+            font-weight: 100;
+        }
+
+        .description {
+            color: darkgray;
+            font-size: 10px;
+            font-family: Arial;
+            font-weight: 100;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .buttons {
+            text-align: left;
+            font-size: 16px;
+            margin: 10px;
+            color: burlywood;
+            /* display: flex; */
+            flex-direction: column;
+        }
+
+        .button {
+            text-align: left;
+            color: bisque;
+            display: flex;
+            flex-direction: column;
+            margin: 15px;
+        }
+
+        .freshwater {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            color: burlywood;
+            margin: 15px;
+
+            /* width: 20px; */
+        }
+
+        .saltwater {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            color: burlywood;
+            margin: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+
+        h3 {
+            color: aqua;
+            text-align: center;
+            text-decoration: solid;
+        }
+
+        h4 {
+            color: aqua;
+            text-align: center;
+            text-decoration: solid;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="home">
 
         <header>
-            <h1>            
+            <h1>
                 Fishes care guide
             </h1>
             <h2>Welcome Pet Lovers</h2>
-           <div class="image">
-            <img src="care.jfif" width="200">
+            <div class="image">
+                <img src="care.jfif" width="300">
             </div>
 
-        <p>You are in the right page if you want to get info about how to care about your fish and make your fish happy</p>
-        <p>Enter the fish name which you want to take care of</p>
+            <p>You are in the right page if you want to get info about how to care about your fish and make your fish
+                happy</p>
+            <p>Enter the fish name which you want to take care of</p>
         </header>
+        <h3> Select fish tank type</h3>
+        <div class="buttons">
+            <button onclick="showFresh()">Freshwater Tank</button>
+            <!-- <button onclick="showSalt()">Saltwater Tank</button> -->
 
+        </div>
+        <div class="freshwater" id="freshwater" style="display:none;">
+            <h4>FreshWater Categories</h4>
+            <!-- <button>Community tank</button><br>
+            <bouttn>Monster/Wild tank</button><br>
+            <button>Planted tank</button><br>
+            <button>Lucky tank</button><br>
+            <button>Decorative tank</button> -->
+        </div>
+        <button onclick="showCommunity()">CommunityFish</button>
+        <div class="Community" id="CommunityFish" style="display:none;">
+            <button>Guppy</button>
+            <button>Molly</button>
+            <button>Angel</button>
+            <button>Tetra</button>
+        </div>
+        <button onclick="showMonsterWild()">Monster/WildFish</button>
+        <div class="MonsterWild" id="Monster/WildFish" style="display:none;">
+            <button onclick="showoscar()">Oscar</button>
+            <button>Arowana</button>
+            <button>Peacock bass</button>
+            <button>Severum</button>
+            <button>Arapaima</button>
+            <button>Alligator gar</button>
+            <button>Gaint gaurami</button>
+        </div>
+        <button onclick="showPlanted()">PlantedTank</button>
+        <div class="Planted" id="PlantedTank" style="display:none;">
+            <button>Guppy</button>
+            <button>Shrimps</button>
+            <button>Tetra</button>
+        </div>
+        <button onclick="showLucky()">LuckyFish</button>
+        <div class="Lucky" id="LuckyFish" style="display:none;">
+            <button>FloweHorn</button>
+            <button>Arowana</button>
+            <button>Gaint Gaurami</button>
+            <button>Gold fish</button>
+            <button>Koi fish</button>
+        </div>
+        <button onclick="showDecorative()">DecorativeFish</button>
+        <div class="Decorative" id="DecorativeFish" style="display:none;">
+            <button>Discus</button>
+            <button>Angel</button>
+            <button>Parrot</button>
+            <button id="betta" onclick="showfish(this.id)">Betta</button>
+        </div>
+
+
+        <!-- <br><br> -->
+        <div class="buttons">
+                <button onclick="showSalt()">Saltwater Tank</button>
+
+        </div>
+
+
+        <div class="saltwater" id="saltwater" style="display:none;">
+            <h4>SaltWater Categories</h4>
+            <!-- <button>Reef tank</button><br>
+            <button>Coral tank</button><br>
+            <button>Marine tank</button><br>
+            <button>Predator tank</button><br>
+            <button>Decorative tank</button> -->
+        </div>
+        <button onclick="showReef()">Reef Tank</button>
+        <div class="Reef" id="Reef Tank" style="display:none;">
+            <button>Clown Fish</button>
+            <button>Banggai Cardinalfish</button>
+            <button>Yellow Watchman Goby fish</button>
+        </div>
+        <button onclick="showCoral()">Coral Tank</button>
+        <div class="Coral" id="Coral Tank" style="display:none;">
+            <button>Royal Gramma fish</button>
+            <button>Clownfish</button>
+            <button>Tail Spot Blenny</button>
+            <button>Gobies</button>
+        </div>
+        <button onclick="showMarine()">Marine Tank</button>
+        <div class="Marine" id="Marine Tank" style="display:none;">
+            <button>Damselfish</button>
+            <button>Firefish</button>
+            <button>Clownfish</button>
+            <button>Royal Gramma</button>
+            <button>Chromis</button>
+        </div>
+        <button onclick="showPredator()">Predator Tank</button>
+        <div class="Predator" id="Predator Tank" style="display:none;">
+            <button>Lionfish</button>
+            <button>Triggerfish</button>
+            <button>Snowflake Eel</button>
+        </div>
+        <button onclick="showDecorative()">Decorative Tank</button>
+        <div class="Decorative" id="Decorative Tank" style="display:none;">
+            <button>Clownfish</button>
+            <button>Gobies</button>
+            <button>Danselfish</button>
+        </div>
+        <br>
         <div class="container">
-            <input type="text" id="fishName" placeholder="Example: Betta">
+            <input type="text" id="fishName" enterkeyhint="search" placeholder="Example: Betta">
             <button onclick="searchFish()">Search</button>
-            </div>
-            </section>
-            <section id="details">
-            <div id="result"></div>
-            </section>
+        </div>
+    </section>
+    <section id="details">
+        <div id="result"></div>
+    </section>
 
-        
-        <footer>Remember,Every Fish will have its own needs</footer>
 
-        <script>
+
+    <footer>Remember,Every Fish will have its own needs</footer>
+
+    <script>
 
         const fishes = {
-            oscar:{
-                name:"Oscar",
-                lifespan:"15-20 years",
-                ph:"6.0 to 7.5",
-                image:"Oscar.jfif",
-                intelligence:"medium to high",
-                tanksize:"200-280 liters. the tank size is for one oscar if you add a fish add 50 liters of water",
-                description:"If you want to buy an oscar ,remember that it is an very social and active fish and needs a lage tank to survive"
+            oscar: {
+                name: "Oscar",
+                lifespan: "15-20 years",
+                ph: "6.0 to 7.5",
+                image: "Oscar.jfif",
+                intelligence: "medium to high",
+                tanksize: "200-280 liters. the tank size is for one oscar if you add a fish add 50 liters of water",
+                description: "If you want to buy an oscar ,remember that it is an very social and active fish and needs a lage tank to survive"
             },
-            koi:{
-                name:"Koi fish",
-                lifespan:"25-35 years",
-                ph:"7.0 - 8.0",
-                image:"koi.jpg",
-                intelligence:"medium to high",
-                tanksize:"1000 liters. the tank size is for one koi fish if you add a fish add 50 liters of water",
-                description:"If you want to buy koi fish ,remember that it is an very social and active fish and needs a lage tank to survive and they are generally placed in large ponds for virant looks"
+            koi: {
+                name: "Koi fish",
+                lifespan: "25-35 years",
+                ph: "7.0 - 8.0",
+                image: "koi.jpg",
+                intelligence: "medium to high",
+                tanksize: "1000 liters. the tank size is for one koi fish if you add a fish add 50 liters of water",
+                description: "If you want to buy koi fish ,remember that it is an very social and active fish and needs a lage tank to survive and they are generally placed in large ponds for virant looks"
             },
-            shrimps:{
-                name:"Shrimps",
-                lifespan:"1-2 years",
-                ph:"6.5 to 8.0",
-                image:"shrimp.jfif",
-                intelligence:"medium to high",
-                tanksize:"10-20 liters. the tank size is for one shrimp if you add a fish add 1 liters of water",
-                description:"Shrims generally live in large groups, and can be found in wide range of colors,and they will survive and breed well inplanted tanks"
+            shrimps: {
+                name: "Shrimps",
+                lifespan: "1-2 years",
+                intelligence: "medium to high",
+                ph: "6.5 to 8.0",
+                image: "shrimp.jfif",
+                tanksize: "10-20 liters. the tank size is for one shrimp if you add a fish add 1 liters of water",
+                description: "Shrims generally live in large groups, and can be found in wide range of colors,and they will survive and breed well inplanted tanks"
             },
-            guppy:{
-                name:"Guppy",
-                lifespan:"2-3 years",
-                ph:"7.0 to 8.5",
-                image:"guppy.jfif",
-                intelligence:"low",
-                tanksize:"40 liters. the tank size is for only 3 to 4 fishes if you add a fish add 2 liters of water",
-                description:"If you want to buy guppies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            shrimp: {
+                name: "Shrimps",
+                lifespan: "1-2 years",
+                intelligence: "medium to high",
+                ph: "6.5 to 8.0",
+                image: "shrimp.jfif",
+                tanksize: "10-20 liters. the tank size is for one shrimp if you add a fish add 1 liters of water",
+                description: "Shrims generally live in large groups, and can be found in wide range of colors,and they will survive and breed well inplanted tanks"
             },
-            guppies:{
-                name:"Guppies",
-                lifespan:"2-3 years",
-                ph:"7.0 to 8.5",
-                image:"guppy.jfif",
-                intelligence:"low",
-                tanksize:"low liters. the tank size is for only 3 to 4 fishes if you add a fish add 2 liters of water",
-                description:"If you want to buy guppies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            guppy: {
+                name: "Guppy",
+                lifespan: "2-3 years",
+                ph: "7.0 to 8.5",
+                image: "guppy.jfif",
+                intelligence: "low",
+                tanksize: "40 liters. the tank size is for only 3 to 4 fishes if you add a fish add 2 liters of water",
+                description: "If you want to buy guppies ,then you are very lucky that you will have lots of babies and a great look to the tank"
             },
-            molly:{
-                name:"Molly",
-                lifespan:"3-5 years",
-                ph:"7.5 to 8.5",
-                image:"molly.webp",
-                intelligence:"low",
-                tanksize:"75 liters. the tank size is for only 3 to 4 fishes if you add a fish add 5 liters of water",
-                description:"If you want to buy mollies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            guppies: {
+                name: "Guppies",
+                lifespan: "2-3 years",
+                ph: "7.0 to 8.5",
+                image: "guppy.jfif",
+                intelligence: "low",
+                tanksize: "low liters. the tank size is for only 3 to 4 fishes if you add a fish add 2 liters of water",
+                description: "If you want to buy guppies ,then you are very lucky that you will have lots of babies and a great look to the tank"
             },
-            mollies:{
-                name:"Mollies",
-                lifespan:"3 - 5 years",
-                ph:"7.5 to 8.5",
-                image:"molly.webp",
-                intelligence:"medium to high",
-                tanksize:"75 liters. the tank size is for 3 to 4 if you add a fish add 5 liters of water",
-                description:"If you want to buy mollies ,then you are very lucky that you will have lots of babies and a great look to the tank"
+            molly: {
+                name: "Molly",
+                lifespan: "3-5 years",
+                ph: "7.5 to 8.5",
+                image: "molly.webp",
+                intelligence: "low",
+                tanksize: "75 liters. the tank size is for only 3 to 4 fishes if you add a fish add 5 liters of water",
+                description: "If you want to buy mollies ,then you are very lucky that you will have lots of babies and a great look to the tank"
             },
-            angel:{
-                name:"Angel",
-                lifespan:"10-15 years",
-                ph:"6.5 to 7.5",
-                image:"angel.jfif",
-                intelligence:"medium to high",
-                tanksize:"120-150 liters. the tank size is for one pair if you add a fish add 20 liters of water",
-                description:"If you want to buy an angel fish ,remember that it is an very social and slow moving fish and may face a little problem of pecking"
+            mollies: {
+                name: "Mollies",
+                lifespan: "3 - 5 years",
+                ph: "7.5 to 8.5",
+                image: "molly.webp",
+                intelligence: "medium to high",
+                tanksize: "75 liters. the tank size is for 3 to 4 if you add a fish add 5 liters of water",
+                description: "If you want to buy mollies ,then you are very lucky that you will have lots of babies and a great look to the tank"
             },
-            gaintgaurami:{
-                name:"Gaint gaurami",
-                lifespan:"20-30 years",
-                ph:"6.5 to 8.0",
-                image:"gaurami.jfif",
-                intelligence:"medium to high",
-                tanksize:"200-280 liters. the tank size is for one oscar if you add a fish add 50 liters of water",
-                description:"If you want to buy an gaintgaurami ,remember that it is an very social and active fish and needs a lage tank to survive"
+            angel: {
+                name: "Angel",
+                lifespan: "10-15 years",
+                ph: "6.5 to 7.5",
+                image: "angel.jfif",
+                intelligence: "medium to high",
+                tanksize: "120-150 liters. the tank size is for one pair if you add a fish add 20 liters of water",
+                description: "If you want to buy an angel fish ,remember that it is an very social and slow moving fish and may face a little problem of pecking"
             },
-            discus:{
-                name:"Discus",
-                lifespan:"15-20 years",
-                ph:"6.0 to 7.5",
-                image:"discus.jpg",
-                intelligence:"medium to high",
-                tanksize:"600-800 liters. the tank size is for one fish if you add a fish add 100 liters of water",
-                description:"If you want to buy an discus ,remember that it is an very social and slow moving fish and needs a lage tank to survive and they live in groups"
+            gaintgaurami: {
+                name: "Gaint gaurami",
+                lifespan: "20-30 years",
+                ph: "6.5 to 8.0",
+                image: "gaurami.jfif",
+                intelligence: "medium to high",
+                tanksize: "200-280 liters. the tank size is for one oscar if you add a fish add 50 liters of water",
+                description: "If you want to buy an gaintgaurami ,remember that it is an very social and active fish and needs a lage tank to survive"
             },
-            catfish:{
-                name:"Catfish",
-                lifespan:"most catfishes have lifespan of 7-15 years",
-                ph:"6.0 to 7.8",
-                image:"catfish.jpg",
-                intelligence:"medium to high",
-                tanksize:"300-1200 liters. the tank size is for one catfish if you add a fish add 50 liters of water",
-                description:"there are so many types of catfishes but they are hard living fishes and grow to massive sizes"
+            discus: {
+                name: "Discus",
+                lifespan: "15-20 years",
+                ph: "6.0 to 7.5",
+                image: "discus.jpg",
+                intelligence: "medium to high",
+                tanksize: "600-800 liters. the tank size is for one fish if you add a fish add 100 liters of water",
+                description: "If you want to buy an discus ,remember that it is an very social and slow moving fish and needs a lage tank to survive and they live in groups"
             },
-            
-            betta:{
-                name:"Betta",
-                lifespan:"2-4 years",
-                ph:"6.5 to 7.5",
-                image:"betta.avif",
-                intelligence:"medium to high",
-                tanksize:"30-50 liters",
-                description:"If you want to buy an betta, there is a disbelief about bettas that they need small tanks to survive but it is never true,Bettas are territorial fishes they should be kept in a seperate tanks"
+            catfish: {
+                name: "Catfish",
+                lifespan: "most catfishes have lifespan of 7-15 years",
+                ph: "6.0 to 7.8",
+                image: "catfish.jpg",
+                intelligence: "medium to high",
+                tanksize: "300-1200 liters. the tank size is for one catfish if you add a fish add 50 liters of water",
+                description: "there are so many types of catfishes but they are hard living fishes and grow to massive sizes"
+            },
+
+            betta: {
+                name: "Betta",
+                lifespan: "2-4 years",
+                ph: "6.5 to 7.5",
+                image: "betta.avif",
+                intelligence: "medium to high",
+                tanksize: "30-50 liters",
+                description: "If you want to buy an betta, there is a disbelief about bettas that they need small tanks to survive but it is never true,Bettas are territorial fishes they should be kept in a seperate tanks"
 
             },
-            goldfish:{
-                name:"Gold Fish",
-                lifespan:"10-15 years",
-                ph:"7.0 - 8.4",
-                image:"goldfish.jfif",
-                intelligence:"medium",
-                tanksize:"140-180 liters.this is for a pair of gold fish if you want to add more remember add 20 liters for a fish as a ratio",
-                description:"Gold fishes are very commonly seen aquarium fishes, they will be best fishes"
+            goldfish: {
+                name: "Gold Fish",
+                lifespan: "10-15 years",
+                ph: "7.0 - 8.4",
+                image: "goldfish.jfif",
+                intelligence: "medium",
+                tanksize: "140-180 liters.this is for a pair of gold fish if you want to add more remember add 20 liters for a fish as a ratio",
+                description: "Gold fishes are very commonly seen aquarium fishes, they will be best fishes"
             },
-            tetras:{
-                name:"Tetras",
-                lifespan:"3-5 years",
-                ph:"6.8 to 7.8",
-                 image:"tetra.jfif",
-                intelligence:"medium",
-                tanksize:"45-60 liters",
-                description:"Tetras are good active fishes they generally live in groups they should be kept in 5 to 10 pairs and plants should be added to avoid pecking"
+            tetras: {
+                name: "Tetras",
+                lifespan: "3-5 years",
+                ph: "6.8 to 7.8",
+                image: "tetra.jfif",
+                intelligence: "medium",
+                tanksize: "45-60 liters",
+                description: "Tetras are good active fishes they generally live in groups they should be kept in 5 to 10 pairs and plants should be added to avoid pecking"
 
             },
-            arowana:{
-                name:"Arowana",
-                lifespan:"15-20 years",
-                ph:"6.0 to 7.5",
-                 image:"arowana.jfif",
-                intelligence:"high",
-                tanksize:"800-1000 liters.the size is just for 1 adult fish,a smaller one cam=n be kept in 500 liters tank till it grows.",
-                description:"Arowanas are very friendly fish they can recognise their owners and react to their commands, in some places it is belived that they will bring good luck"
+            arowana: {
+                name: "Arowana",
+                lifespan: "15-20 years",
+                ph: "6.0 to 7.5",
+                image: "arowana.jfif",
+                intelligence: "high",
+                tanksize: "800-1000 liters.the size is just for 1 adult fish,a smaller one cam=n be kept in 500 liters tank till it grows.",
+                description: "Arowanas are very friendly fish they can recognise their owners and react to their commands, in some places it is belived that they will bring good luck"
 
             },
-            flowerhorn:{
-                name:"FloweHorn",
-                lifespan:"10-12 years",
-                ph:"7.4 to 8.0",
-                 image:"flowerhorn.jfif",
-                intelligence:"very high",
-                tanksize:"200-250 liters",
-                description:"Flowerhorns are very aggresive fishes but will be very friendly with their owners. a male flowerhorn should be always kept alone"
+            flowerhorn: {
+                name: "FloweHorn",
+                lifespan: "10-12 years",
+                ph: "7.4 to 8.0",
+                image: "flowerhorn.jfif",
+                intelligence: "very high",
+                tanksize: "200-250 liters",
+                description: "Flowerhorns are very aggresive fishes but will be very friendly with their owners. a male flowerhorn should be always kept alone"
             },
-            snakehead:{
-                name:"Snakehead",
-                lifespan:"8-15 years",
-                ph:"6.0 to 7.5",
-                 image:"snakehead.jfif",
-                intelligence:"medium to high",
-                tanksize:"250-500 liters.this is for a single medium sized fish the tank size should be increased when the fish grows and the size should be decided according to the breed dwarf or large type",
-                description:"Snake heads will be a great pets if kept in correct conditions there are various types of snakeheads they are differentiated by colours and lenghts"
+            snakehead: {
+                name: "Snakehead",
+                lifespan: "8-15 years",
+                ph: "6.0 to 7.5",
+                image: "snakehead.jfif",
+                intelligence: "medium to high",
+                tanksize: "250-500 liters.this is for a single medium sized fish the tank size should be increased when the fish grows and the size should be decided according to the breed dwarf or large type",
+                description: "Snake heads will be a great pets if kept in correct conditions there are various types of snakeheads they are differentiated by colours and lenghts"
 
             }
-        }; 
-        function searchFish(){
+        };
+        function searchFish() {
             let
-            input=document.getElementById("fishName").value.toLowerCase().replace(/\s+/g,"");
-            let result=document.getElementById("result");
-            if(fishes[input]){
+                input = document.getElementById("fishName").value.toLowerCase().replace(/\s+/g, "");
+            let result = document.getElementById("result");
+            if (fishes[input]) {
                 let fish = fishes[input];
-                result.style.display="block";
+                result.style.display = "block";
                 result.innerHTML = `
                 <h2>${fish.name}</h2>
                 <img src="${fish.image}"width="300">
@@ -316,16 +505,106 @@
                 <p><b>A small recomendation:</b> ${fish.description}</p>
                 `;
                 document.getElementById("details").scrollIntoView({
-                    behavior:"smooth"
+                    behavior: "smooth"
                 });
             }
-            else{
-                result.style.display="block";
-                result.innerHTML="Fish not found";
+            else {
+                result.style.display = "block";
+                result.innerHTML = "Fish not found";
             }
         }
-        </script>
-        
-    </body>
+        function showFresh() {
+            var freshwater = document.getElementById("freshwater");
+            var saltwater = document.getElementById("saltwater");
+            if (freshwater.style.display == "block") {
+                freshwater.style.display = "none";
+                saltwater.style.display = "none";
+            }
+            else {
+                freshwater.style.display = "block";
+                saltwater.style.display = "none";
+            }
+        }
+        function showSalt() {
+            var saltwater = document.getElementById("saltwater");
+            var freshwater = document.getElementById("freshwater");
+            if (saltwater.style.display == "block") {
+                saltwater.style.display = "none";
+                freshwater.style.display = "none";
+            }
+            else {
+                saltwater.style.display = "block";
+                freshwater.style.display = "none";
+            }
+        }
+        function showCommunity() {
+            let community = document.getElementById("CommunityFish");
+            if(community.style.display == "block"){ 
+            community.style.display = "none";
+        }
+            else {
+            community.style.display = "block";
+        }
+        }
+        function showMonsterWild() {
+            let MonsterWild = document.getElementById("Monster/WildFish");
+            if (MonsterWild.style.display == "block") {
+                MonsterWild.style.display = "none";
+            }
+            else {
+                MonsterWild.style.display = "block";
+            }
+        }
+        function showPlanted() {
+            let planted = document.getElementById("PlantedTank");
+            if (planted.style.display == "block") {
+                planted.style.display = "none";
+            }
+            else {
+                planted.style.display = "block";
+            }
+        }
+        function showLucky() {
+            let lucky = document.getElementById("LuckyFish");
+            if (lucky.style.display == "block") {
+                lucky.style.display = "none";
+            }
+            else {
+                lucky.style.display = "block";
+            }
+        }
+        function showDecorative() {
+            let decorative = document.getElementById("DecorativeFish");
+            if (decorative.style.display == "block") {
+                decorative.style.display = "none";
+            }
+            else {
+                decorative.style.display = "block";
+            }
+        }
+        function showfish(fishId)
+        {
+            let result = document.getElementById("result");
+            let fish = fishes[fishId];
+                result.style.display = "block";
+                result.innerHTML = `
+                <h2>${fish.name}</h2>
+                <img src="${fish.image}"width="300">
+                <p><b>Name:</b> ${fish.name}</p>
+                <p><b>Lifespan:</b> ${fish.lifespan}</p>
+                 <p><b>PH level:</b> ${fish.ph}</p>
+                <p><b>Intelligence:</b> ${fish.intelligence}</p>
+                <p><b>Tank size of fish:</b> ${fish.tanksize}</p>
+                <p><b>A small recomendation:</b> ${fish.description}</p>
+                `;
+                document.getElementById("details").scrollIntoView({
+                    behavior: "smooth"
+                });
+            // window.alert(fishes[fishId]);
+        }
+
+    </script>
+
+</body>
 
 </html>
